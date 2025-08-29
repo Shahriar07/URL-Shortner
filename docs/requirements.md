@@ -1,4 +1,4 @@
-# Requirements (Draft v0.1)
+# Requirements (Version 1.0)
 
 ## 1. Goal
 Provide a reliable, low-latency URL shortening service that maps long original URLs to compact short aliases and redirects users when accessed.
@@ -32,15 +32,15 @@ Provide a reliable, low-latency URL shortening service that maps long original U
 - Persistence: Under evaluation (options: Postgres, MySQL, Redis+RDB/AOF, Cassandra, DynamoDB (future AWS), or combination). Must sustain high read ratio efficiently.
 - Short code generation length to balance collision probability vs URL brevity (likely 7-8 chars base62 for MVP).
 
-## 5. Open Questions
-1. Custom Alias: Should we enable user-provided slug in MVP or defer entirely? (User asked for clarification.)
-2. Compliance: Any specific jurisdictional privacy requirements (e.g., GDPR) we must meet now?
-3. Datastore choice: Preference leaning? (See Section 7 for analysis.)
-4. API Key management: Static config vs DB-managed create/disable endpoints?
-5. IP Anonymization: Level (full hash, /24 truncation, or store none)?
-6. Maximum acceptable collision probability: Are we fine with probabilistic generator + uniqueness check or require deterministic sequence?
-7. Domain: Plan to acquire custom domain name later? (Affects link shape.)
-8. Read SLA phrasing: Translate "100%" into a realistic numeric SLA (suggest 99.99%). Approved?
+## 5. Decisions Locked
+1. Custom Alias: INCLUDED in MVP.
+2. Compliance: No specific region constraints now; follow minimal PII & anonymized IP.
+3. Datastore: PostgreSQL primary + in-app Caffeine cache (Redis later if needed).
+4. API Key Management: Static list in config for MVP (DB later).
+5. IP Handling: SHA-256 hashed with secret salt (stored in config) for analytics.
+6. Collision Approach: Random 64-bit Base62 with uniqueness retry.
+7. Domain: Localhost for now; future custom domain on AWS.
+8. Read SLA: Target 99.99% (reads); Write SLA 99% acceptable early.
 
 ## 6. Initial Milestones (proposed)
 - M0: Requirements finalized & backlog created.
@@ -124,11 +124,12 @@ Total initial MVP (~ no customs/TTL) ≈ 5 days focused effort.
 - Provide deletion capability (future) to comply with possible data subject requests.
 - Log minimal PII; user-agent is generally acceptable but can be truncated.
 
-## 14. Remaining Decisions Needed
-- Confirm if custom alias deferred.
-- Choose PostgreSQL schema details (see forthcoming design doc) & finalize store choice.
-- SLA numeric values acceptance.
-- API key storage (DB table vs config file) for MVP.
+## 14. Remaining Decisions (Future Phases)
+- Introduce Redis cache external (scale phase).
+- Introduce DB-backed API key management & rotation.
+- Add tracing (OpenTelemetry) and distributed ID if sharding.
+- Add TTL/expiration feature.
+- Introduce advanced analytics & reporting endpoints.
 
 
 (We will refine after your answers.)

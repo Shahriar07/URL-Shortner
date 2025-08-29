@@ -31,3 +31,15 @@ User provided answers to clarification questions:
 Next: Assistant to refine requirements v1.0, propose persistence & architecture, define backlog & timeline, and clarify remaining open questions.
 
 ---
+## 2025-08-29 Decisions Locked
+User confirmed:
+- Include custom alias in MVP.
+- Accept PostgreSQL + in-app Caffeine cache.
+- API Key config: static list in config file.
+- Random 64-bit Base62 IDs.
+- SLA read 99.99%, write 99%.
+- Hashed IP analytics.
+- No extra compliance regions now.
+
+Proceeding to system & component design and code scaffolding.
+---
