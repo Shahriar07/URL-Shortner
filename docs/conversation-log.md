@@ -53,3 +53,6 @@ Added Gradle build (`build.gradle`) with Undertow server; keeping pom.xml tempor
 ## 2025-08-29 Java Version Adjustment
 Downgraded Java toolchain from 21 to 17 for local build compatibility.
 ---
+## 2025-08-29 Runtime Setup
+Added H2 in-memory dev profile (application-dev.yml) for running without Docker.
+---

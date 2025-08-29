@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:urlshort;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ''
+  h2:
+    console:
+      enabled: true
+  flyway:
+    enabled: true
+
+logging:
+  level:
+    root: INFO
+
+app:
+  base-url: "http://localhost:8080"
