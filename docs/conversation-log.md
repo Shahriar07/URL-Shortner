@@ -8,3 +8,26 @@ User initial request:
 Assistant acknowledged and initialized project scaffold.
 
 ---
+## 2025-08-29 Update
+
+User provided answers to clarification questions:
+1. Language/Framework: Spring Boot (Java)
+2. Deployment (initial): Localhost on laptop; later Docker/Kubernetes; eventual AWS.
+3. Custom Alias: Asked for clarification.
+4. TTL: No TTL desired (understood as lifetime after which short URL reusable); open to correction if misunderstanding.
+5. Analytics: Track click, IP, metadata.
+6. Scale: 1000 new shorten requests per minute (≈16.7 rps write). Read:Write ratio 100:1 ⇒ ~1670 rps reads expected.
+7. Domain: Local only initially; future custom domain on AWS.
+8. Security: API key, rate limiting, caching for frequent lookups.
+9. Compliance: Requested suggestions.
+10. Persistence: To be discussed for suitability.
+11. Availability: Writes may have some downtime; reads must be 100% (practical high-availability target needed).
+12. Budget: Open to suggestions.
+13. Infra-as-Code: Later.
+14. Observability: Prometheus / Grafana.
+15. Architecture Style: Hexagonal.
+16. Bulk shortening: Not needed in MVP.
+
+Next: Assistant to refine requirements v1.0, propose persistence & architecture, define backlog & timeline, and clarify remaining open questions.
+
+---
