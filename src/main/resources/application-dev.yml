@@ -16,3 +16,5 @@ logging:
 
 app:
   base-url: "http://localhost:8080"
+  api-keys:
+    - DEMO_KEY_1
