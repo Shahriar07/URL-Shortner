@@ -24,17 +24,11 @@ public class ShortenController {
 
     @PostMapping("/shorten")
     public ResponseEntity<?> shorten(@RequestBody ShortenRequest req, @RequestHeader("X-API-Key") String apiKey) {
-        try {
-            ShortUrl s = service.shorten(req.alias(), req.url(), apiKey);
-            return ResponseEntity.ok(Map.of(
-                    "code", s.code(),
-                    "shortUrl", baseUrl + "/" + s.code(),
-                    "longUrl", s.longUrl()
-            ));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        } catch (IllegalStateException e) {
-            return ResponseEntity.internalServerError().body(Map.of("error", e.getMessage()));
-        }
+        ShortUrl s = service.shorten(req.alias(), req.url(), apiKey);
+        return ResponseEntity.ok(Map.of(
+                "code", s.code(),
+                "shortUrl", baseUrl + "/" + s.code(),
+                "longUrl", s.longUrl()
+        ));
     }
 }

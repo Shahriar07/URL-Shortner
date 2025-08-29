@@ -46,3 +46,7 @@ Proceeding to system & component design and code scaffolding.
 ## 2025-08-29 Build Tool Update
 Added Gradle build (`build.gradle`) with Undertow server; keeping pom.xml temporarily (can remove later).
 ---
+## 2025-08-29 Implementation Progress
+- Added rate limiter, global exception handler, rate limiting filter, metrics integration, docker-compose with PostgreSQL, removed pom.xml.
+- Gradle wrapper jar still missing (stub only) so build/tests pending.
+---
