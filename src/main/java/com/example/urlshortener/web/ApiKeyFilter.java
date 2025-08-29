@@ -9,15 +9,21 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 public class ApiKeyFilter extends OncePerRequestFilter {
 
     private final List<String> validKeys;
 
-    public ApiKeyFilter(@Value("${app.api-keys}") List<String> validKeys) {
-        this.validKeys = validKeys;
+    // Accept either a comma separated string or list binding; normalize to list
+    public ApiKeyFilter(@Value("${app.api-keys}") String rawKeys) {
+        this.validKeys = Arrays.stream(rawKeys.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.toList());
     }
 
     @Override
