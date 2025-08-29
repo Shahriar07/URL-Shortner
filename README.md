@@ -13,3 +13,5 @@ We will iterate through:
 8. Continuous Improvement
 
 Conversation log: see `docs/conversation-log.md`.
+
+Build: Gradle (Undertow server) or Maven (pom.xml present initially). Preferred going forward: Gradle.

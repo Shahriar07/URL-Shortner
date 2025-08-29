@@ -43,3 +43,6 @@ User confirmed:
 
 Proceeding to system & component design and code scaffolding.
 ---
+## 2025-08-29 Build Tool Update
+Added Gradle build (`build.gradle`) with Undertow server; keeping pom.xml temporarily (can remove later).
+---
