@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+app:
+  base-url: "http://localhost:8080"
+  api-keys:
+    - "DEMO_KEY_1"
+  id:
+    code-length: 8
+    max-retries: 5
+  rate-limit:
+    shorten:
+      capacity: 60
+      refill-per-minute: 60
+
+spring:
+  application:
+    name: url-shortener
+  datasource:
+    url: jdbc:postgresql://localhost:5432/urlshortener
+    username: postgres
+    password: postgres
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
