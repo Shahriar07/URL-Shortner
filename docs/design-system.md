@@ -79,7 +79,7 @@ GET /api/v1/metrics (exposed via /actuator/prometheus or similar)
 Global exception handler translating domain exceptions to REST errors (JSON).
 
 ## 12. Build & Dependencies
-- Spring Boot 3.x (Java 21)
+- Spring Boot 3.x (Java 17 for local environment; can upgrade to 21 later)
 - Spring Web
 - Spring Data JDBC (or JPA) -> choose JDBC for simplicity/performance
 - PostgreSQL driver

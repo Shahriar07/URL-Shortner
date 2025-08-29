@@ -50,3 +50,6 @@ Added Gradle build (`build.gradle`) with Undertow server; keeping pom.xml tempor
 - Added rate limiter, global exception handler, rate limiting filter, metrics integration, docker-compose with PostgreSQL, removed pom.xml.
 - Gradle wrapper jar still missing (stub only) so build/tests pending.
 ---
+## 2025-08-29 Java Version Adjustment
+Downgraded Java toolchain from 21 to 17 for local build compatibility.
+---
