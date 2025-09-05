@@ -56,3 +56,40 @@ Downgraded Java toolchain from 21 to 17 for local build compatibility.
 ## 2025-08-29 Runtime Setup
 Added H2 in-memory dev profile (application-dev.yml) for running without Docker.
 ---
+
+## Development Workflow Guidelines
+
+### Conversation Logging Protocol
+- **All user requests and implementation steps are logged** in this `conversation-log.md` file
+- **Purpose**: Maintain complete project history and decision trail for future team members
+- **Format**: Date-stamped entries with context, decisions made, and implementation outcomes
+- **Frequency**: Log major implementation milestones, architectural decisions, and user requirement changes
+
+### Git Commit & Push Strategy
+- **Commit Frequency**: After each successful implementation step or logical unit of work
+- **Minimum Frequency**: At least once daily when any changes are performed
+- **Commit Message Format**: Follow conventional commits pattern:
+  - `feat:` for new features
+  - `fix:` for bug fixes  
+  - `chore:` for maintenance tasks
+  - `docs:` for documentation updates
+  - `refactor:` for code restructuring
+- **Push Policy**: Push commits to remote repository (`origin/main`) at end of each work session
+- **Branch Strategy**: Currently using `main` branch for development; consider feature branches for larger changes
+
+### New Workstation Setup Instructions
+1. **Clone Repository**: `git clone https://github.com/Shahriar07/URL-Shortner.git`
+2. **Read Documentation**: Start with `docs/requirements.md`, `docs/design-system.md`, and this conversation log
+3. **Environment Setup**: 
+   - Install Java 17+ and Gradle 8.11+
+   - For local development: Use H2 profile (`--spring.profiles.active=dev`)
+   - For production: Configure PostgreSQL and use prod profile
+4. **Build & Test**: Run `./gradlew clean build` to verify setup
+5. **Continue Logging**: Add new entries to this conversation log as development progresses
+
+### Project State Tracking
+- **Current Phase**: Implementation with logging, error handling, and configuration management
+- **Last Major Milestone**: Added centralized error codes, logging framework, and multi-environment configuration
+- **Next Steps**: Complete error response standardization, integration testing, and production deployment preparation
+
+---
